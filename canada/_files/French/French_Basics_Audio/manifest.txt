@@ -1,0 +1,17 @@
+French Basics audio files
+French voice: fr-FR-DeniseNeural; normal rate -5%; slow rate -28%
+English voice: en-US-JennyNeural; rate -5%
+Alphabet: letter only, read twice.
+Sounds: sound example read twice, second slower; simple examples read once.
+Vocabulary: English read in English once; French read twice, second slower.
+Phrases: meaning read in English once; French sentence read twice, second slower.
+
+01_alphabet.mp3
+02_common_sounds_examples.mp3
+03_numbers.mp3
+04_weather_days_months_clothing.mp3
+05_common_words_colors_body_family.mp3
+06_drinks_time_animals_fruits.mp3
+07_emotions_adjectives_food_jobs.mp3
+08_daily_life_places_countries_nature.mp3
+09_common_phrases.mp3

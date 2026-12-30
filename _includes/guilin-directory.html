@@ -1,0 +1,33 @@
+{% assign entries = site.data.guilin[include.list] %}
+{% assign choices = include.filters | split: ',' %}
+<div class="gl-directory">
+  <div class="gl-filters" hidden role="group" aria-label="{{ include.label }}筛选">
+    <button type="button" aria-pressed="true" data-filter="">全部 {{ entries.size }}</button>
+    {% for choice in choices %}<button type="button" aria-pressed="false" data-filter="{{ choice }}">{{ choice }}</button>{% endfor %}
+  </div>
+  <div class="gl-tiles">
+    {% for item in entries %}
+    <article class="gl-tile" data-tags="{{ item.area }} {{ item.type }}">
+      <a class="gl-image" href="{{ item.credit | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.title }}实拍图来源">
+        <img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="{{ item.photo | escape }}" alt="{{ item.title }}" width="640" height="400">
+        <span>查看图源 ↗</span>
+      </a>
+      <div class="gl-info">
+        <small>{{ item.area }} · {{ item.type }}</small>
+        <h3>{{ item.title }}</h3>
+        <b>{{ item.cost }}</b>
+        <p>{{ item.desc }}</p>
+        <div class="gl-address">
+          {% if item.shop %}<strong>{{ item.shop }}</strong>{% endif %}
+          {{ item.address }}
+        </div>
+        <div class="gl-links">
+          <a href="https://uri.amap.com/search?keyword={{ item.map | url_encode }}&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">{% if item.title == '漓江游船' %}磨盘山港{% else %}高德地图{% endif %} ↗</a>
+          {% if item.title == '漓江游船' %}<a href="https://uri.amap.com/search?keyword=竹江客运港&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">竹江港 ↗</a>{% endif %}
+          <a href="{{ item.source | escape }}" target="_blank" rel="noopener">{% if item.shop %}门店资料{% else %}景点资料{% endif %} ↗</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>

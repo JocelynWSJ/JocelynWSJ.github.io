@@ -1,0 +1,167 @@
+---
+layout: null
+title: "二次元材质制作手记 01 · 手游演唱会的角色着色"
+date: 2026-12-24 00:00:00 +0800
+category: Rendering
+tags: [Rendering, NPR, Shader, HLSL]
+permalink: /rendering/anime-materials/
+excerpt: "从脸部阴影、皮肤明暗、发束高光到眼神和演出服，记录四套角色材质的贴图设计、光照逻辑与实机验证方法。"
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二次元材质制作手记 01 · 手游演唱会的角色着色</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;font:0/1.8 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;color:#334357;background:#f7f8fa}#book{font-size:16px;max-width:1220px;margin:auto;padding:0 4% 48px}a{color:#146b70;text-underline-offset:4px}a:hover{color:#974a37}a:focus-visible{outline:3px solid #c96f47;outline-offset:4px}header,footer,.meta,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{padding:23px 0;font-size:13px}header a,footer a{text-decoration:none;font-weight:650}.mono,small,.tag,nav b,figcaption{font:600 12px/1.65 ui-monospace,'SFMono-Regular',Consolas,monospace;letter-spacing:.06em}.mono,small{color:#226f71}.hero{background:linear-gradient(115deg,#e4f3ef,#edf1fc 60%,#f9e9e3);border:1px solid #dee6eb;border-radius:24px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:5%;gap:5%}h1,h2,h3,strong{color:#192e44}h1{font-size:clamp(32px,4vw,52px);line-height:1.24;letter-spacing:-.045em;margin:16px 0}h1 span{display:block;font-size:.55em;font-weight:550;margin-top:12px;letter-spacing:0}p{margin:.7em 0 1em}.hero p{max-width:32em}.tag{display:inline-block;border-radius:6px;padding:4px 10px;color:#285b64;background:#ffffffb8;margin:4px 5px 0 0}figure{margin:24px 0}.hero figure{margin:0}svg{width:100%;height:auto;display:block}figcaption{font-weight:400;color:#596879;margin-top:10px;letter-spacing:0}.hero figcaption{text-align:center}.layout{display:grid;grid-template-columns:186px minmax(0,1fr);gap:5%;margin-top:40px}nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}nav small{display:block;padding:8px 10px}nav a{display:block;text-decoration:none;color:#506073;padding:8px 10px;font-size:14px;border-radius:7px}nav a:hover,nav a[aria-current]{background:#dfefec;color:#13595d}nav b{margin-right:13px;color:#537779}main{min-width:0}section{background:#fff;border:1px solid #e2e7ed;border-radius:18px;padding:clamp(20px,3.4vw,44px);margin-bottom:24px}h2{font-size:clamp(23px,2.5vw,30px);line-height:1.4;margin:6px 0 15px;letter-spacing:-.02em}h3{font-size:18px;margin:26px 0 8px}ul,ol{padding-left:1.4em}li{margin:.42em 0}li::marker{color:#247b7b}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em}code{background:#eff3f7;border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}pre{white-space:pre;overflow:auto;line-height:1.65;background:#f0f5f9;color:#25435e;border-left:3px solid #7093b7;padding:16px 18px;border-radius:4px 10px 10px 4px}aside,.check{padding:16px 19px;background:#edf7f3;border-radius:10px;margin:20px 0 0;font-size:15px}.check{background:#fcf3e9;color:#69482e}.check strong{color:inherit}.scroll{overflow:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;min-width:490px}th,td{padding:12px 13px;border-bottom:1px solid #e3e9ee;vertical-align:top}th{background:#eef4f6;color:#2a515c}td:first-child{font-weight:650;color:#233d52;white-space:nowrap}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair div{background:#f4f6fb;padding:17px;border-radius:12px}.pair div:nth-child(2){background:#f7f3fa}.pair strong{display:block;margin-bottom:6px}.ramp{height:38px;border-radius:8px;margin-top:13px;background:linear-gradient(90deg,#be7e8a,#de9291 34%,#ffa886 46%,#ffdbbe 57%,#fff1de 88%)}.ramp.gray{background:linear-gradient(90deg,#232839 35%,#fafafa 61%);border:1px solid #e0e5ec}.line{font-size:13px;color:#596879;margin-top:4px}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#537182;font-size:14px}.flow span{background:#edf4f6;padding:8px 13px;border-radius:8px}.flow span:last-child{background:#f9eae3;color:#814833}details{margin:18px 0}summary{cursor:pointer;font-weight:650;color:#176a70}img{display:block;width:100%;height:auto;border-radius:10px}.refs li{margin-bottom:14px}.refs span{display:block;font-size:14px;color:#5b687b}footer{border-top:1px solid #d8e1e6;color:#536478}
+@media(max-width:900px){.layout{display:block;margin-top:18px}nav{position:static;display:flex;overflow-x:auto;gap:4px;white-space:nowrap;padding-bottom:14px}nav small{display:none}nav a{background:#fff}nav b{margin-right:6px}.hero{grid-template-columns:1fr}.hero figure{max-width:390px;margin:auto}.hero{gap:22px}}
+@media(max-width:580px){#book{font-size:15px}header{padding:16px 0}.hero{padding:24px 20px}.pair{grid-template-columns:1fr}section{border-radius:13px;margin-bottom:16px}pre{font-size:12px}.scroll{border-right:1px solid #e3e9ee}h3{font-size:17px}}
+@media print{body{background:white}#book{padding:0}nav,header,footer{display:none}.layout{display:block}section{border:0;padding:10px}figure,pre,tr,.check{break-inside:avoid}pre{white-space:pre-wrap}table{min-width:0}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="book">
+<header><a href="/">Jocelyn Wang　/　Rendering Notes</a><span class="mono">2026.12.24　·　VOL. 01</span></header>
+<div class="hero">
+<div><small>RENDERING JOURNAL　/　01</small><h1>二次元材质制作手记<span>手游演唱会的角色着色</span></h1><p>当追光从左扫到右，哪些阴影应该移动，哪些颜色应该保持？从四套材质出发，拆开看角色如何响应舞台光。</p><span class="tag">移动端 NPR</span><span class="tag">四套材质</span><span class="tag">技术方案 · 待实测</span></div>
+<figure>
+<svg viewBox="0 0 420 236" role="img" aria-label="四种材质的概念插画：暖色皮肤、分束头发、虹膜高光和珠光布料">
+<defs><linearGradient id="skinPaint"><stop stop-color="#f1a28c"/><stop offset="1" stop-color="#ffe4c7"/></linearGradient><linearGradient id="cloth" x2=".9" y2=".4"><stop stop-color="#455c97"/><stop offset=".28" stop-color="#9396e8"/><stop offset=".43" stop-color="#fcd8fb"/><stop offset=".53" stop-color="#92e2ed"/><stop offset="1" stop-color="#636ab1"/></linearGradient><linearGradient id="iris" x2="0" y2="1"><stop stop-color="#18324d"/><stop offset="1" stop-color="#67dcc7"/></linearGradient><clipPath id="hairCut"><circle cx="160" cy="140" r="45"/></clipPath></defs>
+<g stroke="#fff" stroke-width="1.5" fill="none"><path d="M12 101H410M12 141H410M61 22V205M160 22V205M259 22V205M358 22V205"/><path d="M14 182L177 15H230L401 182" opacity=".6"/></g>
+<circle cx="61" cy="100" r="45" fill="#cd8284"/><path d="M30 67A45 45 0 0 1 99 124Q30 130 30 67" fill="url(#skinPaint)"/><path d="M41 70Q49 64 61 64" fill="none" stroke="#fff6e3" stroke-width="5" stroke-linecap="round"/>
+<g clip-path="url(#hairCut)"><circle cx="160" cy="140" r="45" fill="#6d789f"/><path d="M116 174Q120 104 179 89L206 102Q148 123 143 196L130 186Q136 134 171 105Q130 120 116 174M171 194Q161 143 209 116L211 180" fill="#adbde0"/><path d="M116 123L141 114L138 121L159 115L151 126L180 125L173 132L202 135L197 143L159 137L165 131L135 132L138 126L114 136" fill="#f5f7ff"/></g>
+<circle cx="259" cy="100" r="45" fill="url(#iris)" stroke="#263c60" stroke-width="4"/><ellipse cx="259" cy="94" rx="19" ry="27" fill="#1b3855"/><path d="M234 120Q257 149 285 118Q255 136 234 120" fill="#baf9dc"/><circle cx="243" cy="78" r="11" fill="white"/><circle cx="279" cy="108" r="5" fill="white"/>
+<circle cx="358" cy="140" r="45" fill="url(#cloth)"/><path d="M318 160Q360 151 379 100Q373 147 331 175M351 184Q379 165 402 128Q385 172 351 184" fill="#484f94" opacity=".55"/>
+<g font-family="monospace" font-size="12" fill="#354b66" text-anchor="middle"><text x="61" y="174">01 SKIN</text><text x="160" y="211">02 HAIR</text><text x="259" y="174">03 EYE</text><text x="358" y="211">04 CLOTH</text></g>
+</svg><figcaption>图 01　材质响应示意 · 非引擎截图</figcaption></figure>
+</div>
+<div class="layout">
+<nav aria-label="章节目录"><small>CONTENTS　目录</small><a href="#study"><b>01</b>竞品与取舍</a><a href="#light"><b>02</b>舞台光照</a><a href="#face"><b>03</b>脸部阴影</a><a href="#skin"><b>04</b>皮肤着色</a><a href="#hair"><b>05</b>头发</a><a href="#eye"><b>06</b>眼睛</a><a href="#body"><b>07</b>服装与饰品</a><a href="#mesh"><b>08</b>描边与导出</a><a href="#test"><b>09</b>实机与图录</a><a href="#sources"><b>10</b>参考资料</a></nav>
+<main>
+<section id="study"><small>01　/　RESEARCH</small><h2>先确定谁来控制明暗</h2>
+<p>这次的目标是移动端实时演唱会。模型保留 <strong>Face、Hair、Eye、Body</strong> 四个材质槽。皮肤单独分析，但不新增材质：脸和身体共用肤色规则，胳膊、腿部由 Body 内的遮罩识别。</p>
+<div class="scroll"><table><thead><tr><th>参考</th><th>资料里能确认什么</th><th>本次取舍</th></tr></thead><tbody>
+<tr><td><a href="#ref1">学园偶像大师</a></td><td>Def 贴图控制阴影偏移与质感；阴影 Ramp 的 RGB 和 A 分别服务皮肤与非皮肤。</td><td>共用一张明暗 Ramp，衣服和头发另画暗部色。</td></tr>
+<tr><td><a href="#ref3">赛马娘</a></td><td>手绘阴影、高光形状与 Rim 遮罩；眼睛高光可独立运动；描边使用另一套法线。</td><td>给美术直接控制形状的入口，不让物理高光决定全部结果。</td></tr>
+<tr><td><a href="#ref5">原神</a></td><td>社区研究常用面部方向阈值图和分材质 Ramp；不等同官方文档。</td><td>把脸部方向图作为可替换方案，与修正法线做对照。</td></tr>
+<tr><td><a href="#ref4">闪耀色彩<br>Song for Prism</a></td><td>开发访谈提到共用肤色纹理、预分析演唱口型并人工修正。</td><td>统一肤色，在实际歌唱表情下检查嘴角和下巴。</td></tr>
+</tbody></table></div>
+<aside><strong>阅读说明：</strong>以下通道分配、公式与测试流程是本次拟定的实现，不是竞品源码。所有 HLSL 片段只表达计算关系，省略资源绑定、空间变换等引擎接口，尚未编译或实机验证。</aside></section>
+<section id="light"><small>02　/　LIGHTING</small><h2>让追光改变气氛，不改变五官</h2>
+<p>主光决定明暗交界线；舞台灯只补充亮度、颜色与高光。否则三盏灯从不同方向扫过时，同一张脸可能同时出现三组阴影。</p>
+<div class="flow"><span>主光方向</span>→<span>部位明暗值</span>→<span>Ramp 取色</span>→<span>补光 / 高光 / Rim</span>→<span>曝光与色调映射</span></div>
+<h3>先约定数据含义</h3><p><code>N</code> 是单位法线，<code>L</code> 从表面指向角色主光，<code>V</code> 从表面指向相机。三者在同一坐标系。以下统一用 <code>t = 0</code> 表示暗，<code>t = 1</code> 表示亮。</p>
+<pre>half h = dot(N, L) * 0.5h + 0.5h;
+half offset = (def.r * 2.0h - 1.0h) * offsetScale;
+half t = saturate(h + offset);
+half4 ramp = SampleShadowRamp(t);</pre>
+<p><strong>Shadow Offset 改分界，AO 改遮蔽。</strong>前者用中灰起稿，浅色让某块区域提前进入亮部，深色让它更晚亮起；后者保留给衣领内侧、接缝等局部遮蔽。不要用同一块黑色反复压暗两次。</p>
+<h3>彩灯的亮度与染色分开调</h3>
+<pre>half y = dot(stageRGB, half3(0.2126h, 0.7152h, 0.0722h));
+half3 fill = lerp(y.xxx, stageRGB, tintWeight);
+half3 diffuse = toonColor * (keyGain + fill * fillGain);
+half3 hdr = diffuse + specular + rim + emission;</pre>
+<p>假设线性 sRGB / Rec.709，<code>stageRGB</code> 已包含灯光衰减。先调整 <code>fillGain</code>，再调 <code>tintWeight</code>。脸、眼白少染色，服装接受更多色彩；金属反射可保留灯色。减饱和不能防止过曝，仍需控制附加光总量。</p>
+<div class="pair"><div><strong>普通演唱镜头</strong>固定角色主光，舞台扫光主要进入发缘和衣料高光。不要逐帧选最亮的灯作为主光。</div><div><strong>剪影或黑场</strong>让演出曲线同步压低主光、补光和眼睛高光。保底亮度也应允许归零。</div></div>
+<p>《学园偶像大师》将场景与角色区分渲染，并用统一的 Monitor 纹理驱动发光物和灯色。这里先让 LED、补光与 Rim 共用演出时间轴的颜色参数，不要求重做整条延迟管线。<a href="#ref2">[2]</a></p></section>
+<section id="face"><small>03　/　FACE</small><h2>脸部：先画出想要的阴影形状</h2>
+<p>脸部负责决定<strong>哪里亮</strong>，皮肤模块负责决定<strong>亮部和暗部是什么颜色</strong>。将这两步分开，才能独立修正鼻翼阴影和肤色。</p>
+<h3>贴图与模型</h3><ul><li><code>Face_Base</code>：RGB 画固有色、眉眼周围细节和嘴唇。避免烘入固定方向的刘海投影。</li><li><code>Face_Mask</code>：R 方向阈值，G 鼻尖与脸颊明暗修正，B 局部高光，A 腮红。G 用 0.5 表示不修正。</li><li>调平眼窝、嘴角附近的着色法线，保留下颌转折。先检查闭嘴，再检查大开口、微笑和眨眼。</li></ul>
+<h3>方向阈值图怎么画</h3><ol><li>固定头部，按正面、斜前、侧面、斜后、背面画五张黑白亮区草图。保持同一 UV，白为受光。</li><li>从正面转向背面，检查每个像素是否只由亮变暗一次。记录发生变化时的归一化角度，越晚变暗越白。反复明灭的鼻尖细节拆进 G 通道。</li><li>若脸部 UV 左右对称，可按主光左右镜像采样 R。非对称布局另存左右方向图，不要镜像整张颜色贴图。</li></ol>
+<p>这里常说的“面部 SDF”最终采样的是<strong>光照角度阈值</strong>，不必是严格的几何距离场。若使用距离场插值工具生成贴图，要核对方向与黑白含义。</p>
+<pre>float angle01 = acos(clamp(dot(headFront, flatL), -1.0, 1.0)) / PI;
+float edge = faceThreshold + (detail - 0.5) * detailScale;
+float w = max(softness, fwidth(edge));
+float faceLit = smoothstep(angle01 - w, angle01 + w, edge);</pre>
+<p><code>flatL</code> 为主光投影到头部水平面后归一化的方向。顶光下投影趋近零，归一化前应切换到稳定方向并淡入顶光预设。正背光附近检查镜像切换；必要时在小角度内混合两侧结果。角度可按角色算一次，不必逐像素求反余弦。</p>
+<h3>刘海落影单独处理</h3><p>首版用额头遮罩做浅色接触影，不追求逐根发丝投影。高档可再测头发投影，限制眼睛附近的强度。将投影与脸部暗区按较暗者合并，再统一查肤色 Ramp，避免两种阴影相乘造成黑块。</p>
+<div class="check"><strong>验收镜头：</strong>固定表情，主光左右各扫 180°，再从水平转到头顶。观察鼻影是否翻面、眼窝是否突然发黑、嘴角是否随口型闪动。</div></section>
+<section id="skin"><small>04　/　SKIN</small><h2>皮肤：让脸、脖子和手臂属于同一盏灯</h2>
+<p>皮肤不是第五个材质。Face 与 Body 共用基础肤色、皮肤 Ramp、舞台染色和曝光参数。只有明暗值的来源不同：脸用方向阈值，四肢用平滑法线与阴影偏移。</p>
+<figure><strong>RGB · 皮肤乘色</strong><div class="ramp"></div><div class="line"><span>暖暗部</span><span>轻微暖色交界</span><span>接近中性</span></div><strong>A · 非皮肤混合权重</strong><div class="ramp gray"></div><div class="line"><span>Shade Color</span><span>过渡带</span><span>Base Color</span></div><figcaption>图 02　同一张 Ramp 的两种用途。此处为阅读示意，不是可直接采样的贴图。</figcaption></figure>
+<pre>half4 r = SampleShadowRamp(t);
+half3 skin = baseColor * r.rgb;
+half3 fabric = lerp(shadeColor, baseColor, r.a);
+half3 toonColor = lerp(fabric, skin, skinMask);</pre>
+<h3>画 Ramp 的顺序</h3><ol><li>先让亮部乘色接近白色，保证基础肤色可预测。把暗部调到能看清下巴和手指结构，再考虑偏色。</li><li>在明暗交界加入窄而柔和的暖色带，模拟散射印象。若关节出现发红的圆环，先降低暖色带饱和度。</li><li>最后才加稀疏的鼻尖、肩部柔光。皮肤区域屏蔽服装法线和金属反射，避免手臂出现布纹。</li></ol>
+<p><strong>接缝排查：</strong>先输出纯 Base Color，确认脸与脖子贴图一致；再输出灰度明暗值，核对法线和阈值；最后打开附加光。若颈部跨材质，靠近接缝处让两边逐渐过渡到相同的法线明暗。</p>
+<div class="check"><strong>验收镜头：</strong>手抬到脸旁，依次切换白光、蓝光、品红光。允许手背和脸颊因朝向不同而有明暗差，不应像两套色卡。</div></section>
+<section id="hair"><small>05　/　HAIR</small><h2>头发：先看整块体积，再看每束高光</h2>
+<p>远景靠剪影，中景靠发束明暗，特写才需要高光碎边。三个尺度分别检查，避免用密集发丝纹理掩盖大形的问题。</p>
+<div class="scroll"><table><thead><tr><th>资源</th><th>绘制内容</th><th>为什么分开</th></tr></thead><tbody><tr><td>Hair_Base</td><td>RGB 亮部固有色；A 仅在需要时裁剪。</td><td>不把整条白色高光烘死在底色。</td></tr><tr><td>Hair_Shade</td><td>RGB 手绘暗部色；A 边缘光范围。</td><td>暗部可偏冷，不必把亮部直接乘灰。</td></tr><tr><td>Hair_Def</td><td>R 阴影偏移，G 光滑度，B 高光形状，A 高光强度。</td><td>高光形状和强度可以分别改。</td></tr></tbody></table></div>
+<h3>第一步 · UV 和法线</h3><p>让发根到发梢尽量沿同一 UV 轴，标记镜像岛。先用条纹测试图检查方向、拉伸与接缝。大块明暗使用连续的着色法线；若原始发片法线让阴影碎裂，局部向头部体积法线混合，发梢保留转折。</p>
+<h3>第二步 · 用偏移画发束，不画固定灯光</h3><p>Def.R 从中灰开始。发束叠压处略压暗，向外翻起处提亮，沿流向画长而连续的块面。旋转主光检查：偏移应改变阴影通过的先后顺序，而不是把一整束锁死在暗部。<a href="#ref1">[1]</a></p>
+<h3>第三步 · 让高光有形状，也能动</h3><p>先在 B 通道画主要高光轮廓，留出发束断口。首版只改变强度；需要动态时再沿发丝 UV 小幅偏移高光采样，不移动底色或阴影。高光纹理岛边缘留足扩边，避免偏移后采到邻岛。</p>
+<pre>half shape = SampleHairDef(uv + flowUV * shift).b;
+half highlight = shape * def.a * specGain;
+half3 hair = lerp(shadeColor, baseColor, ramp.a);
+hair += highlight * specColor;</pre>
+<p>动态偏移会多读一次 Def；关闭偏移时直接使用原采样的 B。若要各向异性高光，再让 G 控制高光带宽度，先确认切线方向连续，不默认新增 FlowMap。</p>
+<h3>第四步 · 只让需要的轮廓透亮</h3><p>用视角边缘项限制宽度，再乘光照方向、Rim Mask 和强度。压掉内层发片、耳后及刘海内侧的亮边。发梢透光是独立的逆光响应，不等同于降低透明度。</p>
+<div class="check"><strong>验收镜头：</strong>固定灯旋转相机，再固定相机转灯。前者检查高光滑动，后者检查大块明暗。拉到全身景时，高光不能碎成闪烁白点。</div></section>
+<section id="eye"><small>06　/　EYE</small><h2>眼睛：把高光交给表情系统</h2>
+<p>《赛马娘》把眼睛底色和高光分开，高光可以移动、旋转和改变强度。这样即使灯光没有变化，也能通过眼神表现情绪。<a href="#ref3">[3]</a></p>
+<div class="pair"><div><strong>Eye_Base</strong>RGB 画眼白、虹膜、瞳孔、上暗下亮的色阶；A 标出虹膜范围。虹膜的颜色层次不依赖实时反射。</div><div><strong>Eye_Highlight</strong>R 主高光，G 次高光，B 下缘透亮区域，A 舞台反射许可范围。只移动需要动画的通道。</div></div>
+<h3>高光坐标与合成</h3><ol><li>先把左右眼各自的图集 UV 转成以虹膜中心为原点的局部坐标，统一镜像方向。</li><li>围绕局部中心做高光缩放、旋转和偏移，限制采样边界。主高光保持稳定，次高光可跟随视角小幅移动。</li><li>用当前眼睑覆盖关系裁掉闭眼区域，保证高光不穿过眼皮。上眼睑软影不必跟着瞳孔一起移动。</li><li>最后合成弱舞台反射。眼白接受少量环境色，虹膜和瞳孔保持对比。黑场允许高光随演出淡出。</li></ol>
+<p><strong>交给演出：</strong><code>CatchlightOffset</code>、<code>Scale</code>、<code>Rotation</code>、<code>Intensity</code>。默认只开放主高光位置和强度；再决定是否值得加反射纹理。</p>
+<div class="check"><strong>验收镜头：</strong>正视、斜视、眨眼、闭眼各停一帧，再连贯播放。检查高光左右对应、闭眼穿帮，以及 Bloom 是否吞掉瞳孔。</div></section>
+<section id="body"><small>07　/　BODY</small><h2>服装与饰品：一个材质，多种反光方式</h2>
+<p>先用 Skin Mask 分开四肢与服装，再决定服装的反光方式。金属、普通布和珠光面料的区别应当在白光下就看得出来，不能只靠彩灯。</p>
+<div class="scroll"><table><thead><tr><th>贴图</th><th>RGB</th><th>A</th></tr></thead><tbody><tr><td>Body_Base</td><td>固有色、图案、缝线</td><td>裁剪或保留</td></tr><tr><td>Body_Shade</td><td>服装暗部色；皮肤区域不取此颜色</td><td>Skin Mask，白为皮肤</td></tr><tr><td>Body_Def</td><td>R 阴影偏移、G 光滑度、B 金属度</td><td>高光强度</td></tr><tr><td>Body_Extra · 可选</td><td>R AO、G 局部 Rim、B 发光</td><td>闪片范围</td></tr></tbody></table></div>
+<h3>先做三块布样，再上整套衣服</h3><ul><li><strong>哑光布：</strong>由底色、暗部色和大褶皱塑形。抑制镜面反射，避免褶皱法线直接切碎 Toon 明暗。</li><li><strong>丝绸：</strong>用宽而连续的高光表现转折，掠射角加少量柔光。若边缘像发光描边，降低 Sheen 或 Rim 其中之一。</li><li><strong>金属：</strong>用高对比反射和窄亮区体现硬度。优先复用场景已有的预过滤 CubeMap；没有合适环境时再试 MatCap。金属度越高，越应减弱普通漫反射。</li></ul>
+<h3>特殊演出服：视角变色 Ramp</h3><p>与明暗 Ramp 分开。横轴为掠射程度，纵轴为材质行。第一行预留中性响应，其余行按实际服装设计，只有有需要的区域才开启。<a href="#ref1">[1]</a></p>
+<pre>half u = 1.0h - saturate(dot(N, V));
+float v = (rowID + 0.5) / rowCount;
+half3 tint = SampleMaterialRamp(float2(u, v));
+specular *= lerp(1.0h.xxx, tint, effectMask);</pre>
+<p>行中心采样、Clamp、禁用跨行 Mip。材质 ID 必须在三角形内一致；同一块网格上有细小异材质花纹时，用纹理遮罩而不是插值顶点 ID。闪片只在特写保留，远景逐渐过渡到宽高光，避免亚像素闪烁。</p>
+<div class="check"><strong>验收镜头：</strong>同一盏白光扫过布料、装饰边和手臂。关闭 Base Color 图案后仍应能区分材质；皮肤不能继承布料变色和闪片。</div></section>
+<section id="mesh"><small>08　/　ASSET CONTRACT</small><h2>描边和贴图：先定好导出约定</h2>
+<p>反向外扩描边需要连续的外扩方向，光照法线则需要保留结构转折。两者分开存储，避免为了补一段断线而改坏整片明暗。<a href="#ref3">[3]</a></p>
+<div class="scroll"><table><thead><tr><th>模型数据</th><th>用途</th><th>导出检查</th></tr></thead><tbody><tr><td>Normal / Tangent</td><td>着色法线与切线基</td><td>保留手工法线，检查镜像 UV 的切线符号。</td></tr><tr><td>UV0</td><td>基础贴图</td><td>脸部镜像轴、眼睛局部中心、发根方向。</td></tr><tr><td>UV1 · 若可用</td><td>切线空间外扩方向，八面体编码为两分量</td><td>使用蒙皮后的切线基还原，检查硬边和关节。若通道已占用，先调整协议。</td></tr><tr><td>顶点色 RGBA</td><td>R 描边宽度，G Rim 权重，B 质感行号归一化值，A 局部效果</td><td>锁定行数和默认值；跨 ID 边界拆点。不做 sRGB 转换。</td></tr></tbody></table></div>
+<h3>导入与存储</h3><ul><li>Base 和 Shade 的 RGB 按颜色导入；Def、Mask、阈值图按线性数据导入。颜色纹理的 A 仍是线性遮罩，避免导入器预乘或丢弃。</li><li>皮肤 Ramp 若存线性乘数，按线性导入；从绘图软件输出的 sRGB 色值要先明确转换。使用 Clamp，禁用普通 Mip。普通角色纹理保留 Mip，检查图集扩边。</li><li>初始尺寸：脸部 1024，头发和身体底色 2048、控制图 1024，眼睛 512～1024，阴影 Ramp 256×4 同行复制。仅为起点，按最近镜头的实际像素覆盖降档。</li><li>真机对比压缩前后阈值图和掩码。若鼻影出现块状台阶，先单独检查 R 通道，再决定是否拆出单通道贴图。</li></ul>
+<p>描边宽度按屏幕像素调节，脸细、发束和衣服略粗，眼睛主要用手绘线。侧逆光时允许向灯色偏移。实测前不把屏幕深度 Rim 作为必需项。</p></section>
+<section id="test"><small>09　/　RENDER LOG</small><h2>实机验证与渲染图录</h2>
+<p>每轮只改一项。固定动作帧、镜头、曝光、灯光和分辨率，保存调整前后两张图，再看连续运动。以下为待拍清单，不代表已完成。</p>
+<div class="scroll"><table><thead><tr><th>编号</th><th>对照内容</th><th>重点观察</th></tr></thead><tbody><tr><td>F01</td><td>修正法线 / 面部阈值图</td><td>侧脸、顶光与歌唱口型</td></tr><tr><td>S01</td><td>中性乘色 / 皮肤 RGB Ramp</td><td>手脸同框、脖子接缝</td></tr><tr><td>H01</td><td>中灰偏移 / 手绘发束偏移</td><td>发束层次和转头稳定性</td></tr><tr><td>E01</td><td>固定高光 / 动态次高光</td><td>闭眼、切镜与暗场</td></tr><tr><td>B01</td><td>统一高光 / 分材质反射</td><td>布、金属与皮肤的差异</td></tr><tr><td>L01</td><td>中性主光 / 多色追光</td><td>脸部可读性与全身舞台感</td></tr></tbody></table></div>
+<h3>性能记录方法</h3><p>先测四套基础材质，再逐项加入描边、额外高光采样、投影与舞台特效。在同一设备预热后回放同一段镜头，记录 GPU 帧耗中位数和 P95、纹理驻留量及实际 Pass。近景重点看发片覆盖和采样，远景重点看线条与闪片稳定性。不要用材质槽数推断总 Draw Call。</p>
+<aside><strong>首轮记录 · 待补图</strong><br>先拍 F01 与 S01，固定肤色和主光，再做头发、眼睛与服装。截图应标注“引擎预览”或“真机”，示意图不作为实测结果。</aside>
+<details><summary>后续如何添加对比图和实验记录</summary><p>把图片放到站点公开资源目录，例如 <code>i/rendering/</code>。复制下方模板到本节末尾，修改路径、说明和数据。图片地址以站点根目录为准；本地双击预览时可临时使用相对路径。</p>
+<pre>&lt;h3&gt;F01 · 日期 / 本轮只改了什么&lt;/h3&gt;
+&lt;figure&gt;
+  &lt;div class="pair"&gt;
+    &lt;img loading="lazy" src="/i/rendering/f01-a.webp" alt="A：修正法线"&gt;
+    &lt;img loading="lazy" src="/i/rendering/f01-b.webp" alt="B：方向阈值图"&gt;
+  &lt;/div&gt;
+  &lt;figcaption&gt;左 A · 右 B（窄屏上 A 下 B）｜设备、分辨率、镜头帧&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;参数变化、现象、GPU 耗时、保留结论、下次调整。&lt;/p&gt;</pre></details>
+</section>
+<section id="sources"><small>10　/　READING LIST</small><h2>技术资料与阅读索引</h2><ol class="refs">
+<li id="ref1"><a href="https://cgworld.jp/article/202410-cedec-imas.html">CGWORLD · 学园偶像大师的角色与场景制作</a><span>CEDEC 2024 讲演报道（日文）。重点看 Def テクスチャ、陰影ランプ、質感ランプ、顶点色与法线。</span></li>
+<li id="ref2"><a href="https://gamemakers.jp/article/2025_01_29_90729/">Game Makers · 学园偶像大师的移动渲染管线</a><span>CEDEC 2024 讲演报道（日文）。角色 Forward、舞台光源覆盖、Monitor 系统与降分辨率半透明。</span></li>
+<li id="ref3"><a href="https://game.watch.impress.co.jp/docs/kikaku/1366154.html">GAME Watch · 赛马娘的角色模型与眼睛表现</a><span>Cygames Tech Conference 2021 报道（日文）。重点看 Shadow Mask、Specular Mask、独立描边法线与眼睛高光动画。</span></li>
+<li id="ref4"><a href="https://gamemakers.jp/article/2024_03_21_59940/">Game Makers · Song for Prism 开发团队访谈</a><span>2024 年开发者访谈（日文）。模型规格、肤色资源共用与歌唱口型；并未给出完整 Shader 算法。</span></li>
+<li id="ref5"><a href="https://github.com/Gaolingx/GenshinCelShaderURP">GenshinCelShaderURP</a> · <a href="https://github.com/YuiLu/GenshinCharacterShading">GenshinCharacterShading</a><span>《原神》风格的社区学习项目索引，非官方技术文档。仅供对照不同实现思路，本文不将其通道约定视为原作规格。</span></li>
+</ol></section>
+</main></div>
+<footer><span>Jocelyn Wang　/　Rendering Journal　·　01</span><a href="#book">回到顶部 ↑</a></footer>
+</div>
+<script>
+const links = Array.from(document.querySelectorAll('nav a'));
+const chapters = links.map(link => document.querySelector(link.hash));
+function updateChapter() {
+  let index = 0;
+  chapters.forEach((chapter, i) => { if (chapter.getBoundingClientRect().top <= 95) index = i; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = chapters.length - 1;
+  links.forEach((link, i) => {
+    if (i === index) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', updateChapter, {passive:true});
+updateChapter();
+</script>
+</body>
+</html>

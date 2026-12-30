@@ -1,0 +1,320 @@
+---
+layout: post
+category: Travel
+thumbnail: /i/guilin/cover.webp
+title: "桂林山水｜元旦三天两夜旅行攻略"
+date: 2026-12-30 00:00:00 +0800
+permalink: /guilin-travel-guide/
+---
+<style>
+  .gl { --gl-accent: #426b59; --gl-soft: #e8eee6; --gl-warm: #f6eee3; color: var(--ink-2,#42423e); font-size: 15px; line-height: 1.8; }
+  .gl * { box-sizing: border-box; }
+  .gl .gl-intro { padding: 25px; background: var(--gl-soft); border: 1px solid #d1ddd1; border-radius: 9px; }
+  .gl .gl-intro h2 { margin: 0 0 12px; font-size: clamp(23px,4vw,30px); line-height: 1.35; color: #294c3f; }
+  .gl .gl-intro p:last-child, .gl .gl-card p:last-child, .gl .gl-note p:last-child, .gl details p:last-child { margin-bottom: 0; }
+  .gl .gl-eyebrow { color: var(--gl-accent); font: 12px/1.4 var(--mono,monospace); letter-spacing: .07em; margin: 0 0 8px; }
+  .gl .gl-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:12px; margin: 16px 0 22px; }
+  .gl .gl-card { padding:17px; border:1px solid var(--line,#d5d2cf); border-radius:8px; }
+  .gl .gl-card strong { display:block; color:var(--ink,#343530); font-size:17px; margin-bottom:5px; }
+  .gl .gl-card small, .gl .gl-muted { color:var(--muted,#62645d); font-size:13px; }
+  .gl .gl-card p { margin: 0 0 6px; }
+  .gl .gl-toc { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 28px; }
+  .gl .gl-toc a { border:1px solid var(--line,#d5d2cf); border-radius:5px; color:var(--ink,#222); padding:6px 11px; text-decoration:none; font-size:13px; }
+  .gl .gl-toc a:hover,.gl .gl-toc a:focus-visible { background:var(--gl-soft); border-color:var(--gl-accent); }
+  .gl .gl-day { border-top:1px solid var(--line,#d5d2cf); margin:32px 0 0; padding-top:22px; scroll-margin-top:20px; }
+  .gl .gl-day > h2 { margin:0 0 6px; font-size:25px; line-height:1.35; }
+  .gl h3 { margin: 25px 0 8px; font-size:19px; }
+  .gl .gl-route { color:var(--gl-accent); font-weight:600; margin-bottom:12px; }
+  .gl .gl-timeline { list-style:none; padding:0; margin: 14px 0 24px; }
+  .gl .gl-timeline li { display:grid; grid-template-columns:112px minmax(0,1fr); gap:12px; margin:0; border-bottom:1px solid var(--line-soft,#e0dfdb); padding:12px 0; }
+  .gl .gl-timeline time { font-family:var(--mono,monospace); color:var(--gl-accent); font-size:12px; padding-top:2px; font-weight:600; }
+  .gl .gl-timeline strong { color:var(--ink,#343530); }
+  .gl .gl-timeline span { display:block; }
+  .gl .gl-note { padding:14px 17px; border-left:3px solid #a57754; background:var(--gl-warm); border-radius:3px; margin:16px 0; }
+  .gl .gl-note p { margin:0 0 6px; }
+  .gl details { border:1px solid var(--line,#d5d2cf); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .gl summary { cursor:pointer; font-weight:600; color:var(--ink,#343530); }
+  .gl details[open] summary { padding-bottom:10px; border-bottom:1px solid var(--line-soft,#e0dfdb); margin-bottom:12px; }
+  .gl .gl-table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .gl .gl-table-scroll table { width:100%; margin:10px 0 18px; min-width: 450px; }
+  .gl td,.gl th { vertical-align:top; }
+  .gl .gl-check { display:grid; gap:8px; padding:0; list-style:none; }
+  .gl .gl-check li { margin:0; }
+  .gl .gl-check label { display:flex; align-items:flex-start; gap:10px; cursor:pointer; }
+  .gl .gl-check input { width:18px; height:18px; flex:none; margin:5px 0 0; accent-color:var(--gl-accent); }
+  .gl .gl-check input:checked + span { text-decoration:line-through; color:var(--muted,#62645d); }
+  .gl .gl-action { display:inline-block; padding:9px 14px; border-radius:5px; background:var(--gl-accent); color:#fff !important; text-decoration:none !important; margin:4px 6px 5px 0; font-size:14px; }
+  .gl .gl-action:hover { background:#294c3f; }
+  .gl a:focus-visible,.gl summary:focus-visible { outline:2px solid var(--gl-accent); outline-offset:3px; }
+  @media(max-width:550px) { .gl .gl-grid { grid-template-columns:1fr; } .gl .gl-timeline li { grid-template-columns:86px minmax(0,1fr); gap:10px } .gl .gl-intro{padding:19px;} .gl .gl-day > h2{font-size:22px;} }
+  @media print { .gl .gl-toc,.gl .gl-action {display:none;} .gl .gl-card,.gl .gl-timeline li {break-inside:avoid;} }
+  .gl .gl-view { margin:24px 0 0; }
+  .gl .gl-view img { display:block; width:100%; height:auto; margin:0; border-radius:8px; }
+  .gl .gl-view figcaption { text-align:right; font-size:12px; margin:6px 0 0; color:var(--muted); }
+  .gl .gl-view + h3 { margin-top:10px; }
+  .gl .gl-tip { border-left:2px solid var(--gl-accent); padding-left:12px; }
+  .gl .gl-links { display:flex; flex-wrap:wrap; gap:8px; }
+  .gl .gl-links a { font-size:14px; color:#294c3f; background:var(--gl-soft); border-radius:5px; padding:8px 12px; text-decoration:none; }
+  .gl .gl-links a:hover { text-decoration:underline; }
+  .gl .gl-timeline {padding-left:0}
+  @media(max-width:550px){.gl .gl-timeline li{grid-template-columns:1fr;gap:2px}.gl .gl-view figcaption{text-align:left}}
+</style>
+<article class="gl" lang="zh-CN" aria-label="桂林元旦旅行攻略">
+  <div class="gl-intro">
+    <p class="gl-eyebrow">GUILIN / YANGSHUO · 3 DAYS, 2 NIGHTS</p>
+    <h2>在山水之间跨年</h2>
+    <p>2026 年 12 月 31 日 — 2027 年 1 月 2 日。广州出发，两晚住桂林，不搬酒店。以桂林老城、喀斯特山水、漓江和广西美食为主；1 月 1 日可根据天气、游船余票及体力决定是否去阳朔。</p>
+    <p class="gl-muted">出发前攻略（非游记）：时间为建议安排，列车实际运行、酒店分店、景区场次与假日价格以各平台实际信息为准。</p>
+  </div>
+  <nav class="gl-toc" aria-label="攻略目录">
+    <a href="#booking">车票与住宿</a><a href="#maps">地点地图</a><a href="#day1">Day 1</a><a href="#day2">Day 2</a><a href="#boat">漓江游船购票</a><a href="#transport">阳朔交通</a><a href="#day3">Day 3</a><a href="#food">美食清单</a><a href="#budget">预算与准备</a>
+  </nav>
+
+  <section class="gl-day" id="booking">
+    <p class="gl-eyebrow">TRANSPORT &amp; STAY</p><h2>车票与住宿</h2>
+    <div class="gl-grid">
+      <div class="gl-card"><small>12/31 · 去程</small><strong>广州南 → 桂林北</strong><p>10:43 → 12:52 · 2 小时 09 分</p><p><a href="https://train.qunar.com/train/timetable/T2952?date=2026-12-31">T2952 时刻表 ↗</a></p><p class="gl-muted">建议 09:45–10:00 到广州南站。</p></div>
+      <div class="gl-card"><small>01/02 · 返程</small><strong>桂林北 → 广州南</strong><p>15:30 → 17:37 · 2 小时 07 分</p><p><a href="https://train.qunar.com/train/timetable/T2951?date=2027-01-02">T2951 时刻表 ↗</a></p><p class="gl-muted">建议 14:30 前到桂林北站，留出安检、检票时间。</p></div>
+    </div>
+    <div class="gl-note"><p><strong>认准桂林北站。</strong>去程列车继续开往柳州，提前收好行李。返程列车预计 15:27 到站、15:30 开车，停靠 3 分钟。时刻参考去哪儿公开运行图，出行当天以 <a href="https://www.12306.cn/">铁路 12306</a> 和车站公告为准。</p></div>
+    <div class="gl-card"><small>12/31 入住 · 01/02 退房 · 2 晚</small><strong>美豪丽致酒店（原记录：美豪丽质）</strong><p>酒店分店待订单确认。行程暂以<strong style="display:inline;font-size:inherit">美豪丽致酒店（桂林两江四湖象鼻山店）</strong>为参考，平台显示位于桂林市象山区中山中路 3 号。</p><p>若为该店，步行逛象鼻山、日月双塔及老城比较方便。抵达桂林北站后直接打车至订单所列的酒店；提前询问可否寄存行李，返程日退房后寄存至午餐结束。</p><p><a href="https://wap.ctrip.com/html5/hotel/hoteldetail/134625576.html" target="_blank" rel="noopener">候选酒店信息</a> · 具体分店、房费、早餐和退房时间以已订订单为准。</p></div>
+  </section>
+
+  <section id="maps" class="gl-day">
+    <p class="gl-eyebrow">MAP INDEX</p><h2>地点与交通</h2>
+    <p>点地名在高德地图搜索，选好入口后点「路线」。下方用时为行程预留，节假日按实时路况调整。</p>
+    <details><summary>车站与住宿</summary><p>到桂林北后按站内指示去网约车上车点。先核对酒店分店，再叫车。</p>
+      <div class="gl-links"><a href="https://uri.amap.com/search?keyword=广州南站&amp;city=广州&amp;callnative=1" target="_blank" rel="noopener">广州南站 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=桂林北站&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">桂林北站 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=美豪丽致酒店（桂林两江四湖象鼻山店）&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">美豪丽致酒店（桂林两江四湖象鼻山店） ↗</a></div>
+    </details>
+    <details><summary>老城步行</summary><p>沿滨江路北行，到解放桥附近看逍遥楼，再穿过东西巷往正阳步行街和杉湖走。</p>
+      <div class="gl-links"><a href="https://uri.amap.com/search?keyword=象山景区&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">象山景区 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=东西巷&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">东西巷 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=逍遥楼&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">逍遥楼 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=正阳步行街&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">正阳步行街 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=日月双塔文化公园&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">日月双塔文化公园 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=杉湖&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">杉湖 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=榕湖&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">榕湖 ↗</a></div>
+    </details>
+    <details><summary>乘船与阳朔</summary><p>两个客运港按船票选一个。竹筏上下岸地点不同，先把下筏码头发给接车司机。只想散步可直接打车到工农桥。</p>
+      <div class="gl-links"><a href="https://uri.amap.com/search?keyword=磨盘山客运港&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">磨盘山客运港 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=竹江客运港&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">竹江客运港 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=阳朔西街&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">阳朔西街 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=遇龙河金龙桥码头&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">遇龙河金龙桥码头 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=旧县码头&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">旧县码头 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=十里画廊&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">十里画廊 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=工农桥&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">工农桥 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=兴坪古镇&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">兴坪古镇 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=黄布倒影&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">黄布倒影 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=阳朔站&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">阳朔站 ↗</a></div>
+    </details>
+    <details><summary>市区与近郊</summary><p>阴雨天优先逛溶洞和王府。晴天去尧山或桂海晴岚，出发前先约好回城的车。</p>
+      <div class="gl-links"><a href="https://uri.amap.com/search?keyword=芦笛岩景区&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">芦笛岩景区 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=独秀峰王城景区&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">独秀峰王城景区 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=尧山景区&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">尧山景区 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=桂海晴岚&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">桂海晴岚 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=叠彩山&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">叠彩山 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=穿山公园&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">穿山公园 ↗</a></div>
+    </details>
+    <details><summary>沿途吃饭</summary><p>连锁店可能有多个结果，先看分店地址和营业状态，再从当前位置规划路线。</p>
+      <div class="gl-links"><a href="https://uri.amap.com/search?keyword=崇善米粉依仁路店&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">崇善米粉依仁路店 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=神卤米粉正阳步行街&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">神卤米粉正阳步行街 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=阿甘酒家中山中路店&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">阿甘酒家中山中路店 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=岚方螺蛳粉漓江路店&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">岚方螺蛳粉漓江路店 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=肥螺先生&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">肥螺先生 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=阳朔大师傅啤酒鱼&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">阳朔大师傅啤酒鱼 ↗</a>
+        <a href="https://uri.amap.com/search?keyword=阳朔谢大姐啤酒鱼&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">阳朔谢大姐啤酒鱼 ↗</a></div>
+    </details>
+  </section>
+
+  <section class="gl-day" id="day1">
+    <p class="gl-eyebrow">DAY 01 · 12.31 · THU</p><h2>桂林老城 &amp; 湖畔跨年</h2>
+    <p class="gl-route">桂林北站 → 酒店 → 象鼻山 → 东西巷、逍遥楼 → 正阳步行街、日月双塔</p>
+    <ul class="gl-timeline">
+      <li><time>10:43</time><div><strong>广州南出发</strong><span>乘 T2952，建议 12:40 开始整理行李。</span></div></li>
+      <li><time>12:52</time><div><strong>桂林北站下车</strong><span>预留约 45 分钟出站、叫车和到店寄存。若到店已过 14:00，就近吃粉，缩短老街停留。</span></div></li>
+      <li><time>13:40–14:30</time><div><strong>午餐：桂林卤菜米粉</strong><span>崇善米粉（依仁路一带）或神卤米粉。推荐锅烧、卤牛肉，先干拌后加汤。按实际到站时间顺延。</span></div></li>
+      <li><time>14:30–16:00</time><div><strong>象鼻山</strong><span>桂林标志性山水，趁天亮在江畔拍照。提前查看免费入园预约、开放时间；如果到站较晚就优先去象鼻山。</span></div></li>
+      <li><time>16:00–17:30</time><div><strong>东西巷、逍遥楼</strong><span>老街、桂花小吃、茶饮；上逍遥楼附近看漓江与解放桥。以步行串联为主。</span></div></li>
+      <li><time>17:30–19:00</time><div><strong>晚餐：啤酒鱼 + 桂林菜</strong><span>阿甘酒家中山中路店或依仁路店，点啤酒鱼（确认当日供应）、腊味芋头丝、荔浦芋头扣肉。先问鱼的重量、斤价和整条价格。</span></div></li>
+      <li><time>19:00–21:00</time><div><strong>日月双塔、杉湖、榕湖</strong><span>步行欣赏两江四湖夜景；湖岸就能观塔，游船及登塔均非必选。</span></div></li>
+      <li><time>21:00–00:00</time><div><strong>正阳步行街、夜宵、跨年</strong><span>酸嘢、桂花糕、炸串、奶茶或清吧。官方倒计时活动未确认，不为烟花单独赶场。</span></div></li>
+    </ul>
+    <div class="gl-note"><p>交通：市区主要步行；车站、酒店与步行较远的路段用网约车。元旦前夕人多，预留找车与候餐时间。</p></div>
+    <figure class="gl-view">
+      <img loading="lazy" width="1080" height="810" src="/i/guilin/elephant.webp" alt="从江边望向象鼻山和水月洞">
+      <figcaption>摄影 <a href="https://commons.wikimedia.org/wiki/File:Elephant_Trunk_Hill,_Guilin.jpg">螺钉</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</figcaption>
+    </figure>
+    <h3>象鼻山 · 在江边找一轮水月</h3>
+    <p>从侧面看，山体像一头把长鼻伸进漓江饮水的大象。象鼻和山身之间的洞叫水月洞，水面平静时，洞口与倒影合成一轮圆月。走近洞壁，还能看到历代石刻。</p>
+    <p class="gl-tip">象山区民主路 1 号。先在对岸拍全景，再沿江走近洞口。留 60–90 分钟，时间紧就省去登山。</p>
+    <p class="gl-links"><a href="https://uri.amap.com/search?keyword=象山景区&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">象山景区 ↗</a> <a href="https://you.ctrip.com/sight/guilin28/1713969.html">景点资料 ↗</a></p>
+    <figure class="gl-view">
+      <img loading="lazy" width="1080" height="721" src="/i/guilin/pagodas.webp" alt="杉湖上亮灯的日月双塔与倒影">
+      <figcaption>摄影 <a href="https://commons.wikimedia.org/wiki/File:Sun_and_Moon_Pagodas_Guilin_November_2017_HDR.jpg">King of Hearts</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 缩放转码</figcaption>
+    </figure>
+    <h3>杉湖 · 看双塔亮灯</h3>
+    <p>高一些的是日塔，塔身外包黄铜，旁边是色调偏冷的月塔。两塔之间有湖底通道。想拍出两种颜色的倒影，从杉湖岸边慢慢挪动，直到两座塔在画面中分开。</p>
+    <p class="gl-tip">晚饭后从正阳步行街步行到杉湖，沿湖往榕湖方向散步 30–45 分钟。只赏夜景无需买登塔票。</p>
+    <p class="gl-links"><a href="https://uri.amap.com/search?keyword=日月双塔文化公园&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">日月双塔文化公园 ↗</a> <a href="https://m.gdcts.com/product/jingdian/detail/id/15454">景点资料 ↗</a></p>
+  </section>
+
+  <section class="gl-day" id="day2">
+    <p class="gl-eyebrow">DAY 02 · 01.01 · FRI</p><h2>阳朔山水 / 桂林深度游</h2>
+    <p>天气好、买到合适船票就选漓江游船；想自由安排行程就包车。下雨、雾大或不想折腾则留在桂林。三套方案只选其中一套，不需要把所有景点一天打卡完。</p>
+    <figure class="gl-view">
+      <img loading="lazy" width="1080" height="810" src="/i/guilin/xingping.webp" alt="兴坪江面与两岸峰林">
+      <figcaption>摄影 <a href="https://commons.wikimedia.org/wiki/File:Li_River_at_Xingping_1.jpg">Chinatravelsavvy</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · 缩放转码</figcaption>
+    </figure>
+    <h3>漓江 · 从九马画山到黄布倒影</h3>
+    <p>游船过了九马画山，江面渐宽。黄布滩的名字来自水底一块浅黄色的石板。船转弯时先看远处的峰，再把视线移到水面，风小的时候，竹林与山影几乎能拼成完整的一幅画。</p>
+    <p class="gl-tip">坐全程船可在船上看这一段。包车去兴坪则从古镇步行到江边，留 45–60 分钟等光线。</p>
+    <p class="gl-links"><a href="https://uri.amap.com/search?keyword=兴坪古镇&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">兴坪古镇 ↗</a> <a href="https://www.lijiangriver.org.cn/page/article/zglj.hbdy">景点资料 ↗</a></p>
+    <details open>
+      <summary>方案 A · 漓江游船去阳朔，晚上汽车返程（优先推荐）</summary>
+      <p class="gl-route">酒店 → 码头 → 漓江精华段 → 阳朔县城 → 遇龙河/十里画廊 → 西街 → 桂林</p>
+      <ul class="gl-timeline">
+        <li><time>07:00–08:00</time><div><strong>早餐、出发去码头</strong><span>按实际船票时间倒推，乘网约车或提前约定码头接驳；预留检票时间。三星船通常磨盘山码头，四星船通常竹江码头。</span></div></li>
+        <li><time>约 09:00</time><div><strong>乘漓江星级游船</strong><span>单程约四小时，途经九马画山、黄布倒影、20 元人民币背景附近；以实际航线及运营为准。</span></div></li>
+        <li><time>约 13:00</time><div><strong>阳朔下船、午餐</strong><span>如果船票含午餐，抵达后简单补充小吃；否则在阳朔县城吃啤酒鱼、田螺酿。</span></div></li>
+        <li><time>14:00–17:00</time><div><strong>遇龙河沿岸、十里画廊</strong><span>打车到田园风光区域，散步、骑行或预约一段竹筏（时间充裕才选）。不再绕去兴坪古镇，避免过于匆忙。</span></div></li>
+        <li><time>17:00–19:00</time><div><strong>西街、晚餐</strong><span>大师傅啤酒鱼或谢大姐啤酒鱼为餐厅候选，提前看门店和团购；亦可回桂林吃螺蛳鸭脚煲。</span></div></li>
+        <li><time>19:00 后</time><div><strong>约车返回桂林酒店</strong><span>建议白天提前预约返程司机；假日夜间等待可能较长。</span></div></li>
+      </ul>
+    </details>
+    <details open>
+      <summary>方案 B · 包车全天游阳朔（自由度更高）</summary>
+      <p class="gl-route">桂林酒店 → 遇龙河 → 十里画廊 → 兴坪古镇 → 桂林酒店</p>
+      <ul class="gl-timeline">
+        <li><time>08:00</time><div><strong>酒店出发</strong><span>提前预订整日包车，确认是否包含高速、停车、等候、跨区返程。</span></div></li>
+        <li><time>上午</time><div><strong>遇龙河竹筏、十里画廊</strong><span>优先金龙桥—旧县段等合适航段，取实际预约票，穿防风外套；不坐竹筏则在河畔拍照散步。</span></div></li>
+        <li><time>12:30–14:00</time><div><strong>阳朔特色午餐</strong><span>啤酒鱼、阳朔田螺酿、竹筒饭、农家菜。</span></div></li>
+        <li><time>下午</time><div><strong>兴坪古镇</strong><span>20 元人民币取景地、漓江岸边、古镇老街。若堵车严重，删去十里画廊或兴坪二选一。</span></div></li>
+        <li><time>17:00 后</time><div><strong>包车回桂林</strong><span>晚餐：肥螺先生螺蛳鸭脚煲，或正阳步行街吃粉。</span></div></li>
+      </ul>
+    </details>
+    <details open>
+      <summary>方案 C · 不去阳朔，桂林市区与近郊（雨天备选）</summary>
+      <p class="gl-route">晴天：桂海晴岚、尧山 / 阴雨：芦笛岩、独秀峰王城</p>
+      <ul class="gl-timeline">
+        <li><time>08:30–09:30</time><div><strong>早餐：恭城油茶</strong><span>油茶配米花、粑粑；或继续吃桂林米粉。</span></div></li>
+        <li><time>09:30–12:00</time><div><strong>晴天尧山 / 雨天芦笛岩</strong><span>尧山山景与能见度有关，缆车运营待确认；芦笛岩溶洞更适合阴雨日。</span></div></li>
+        <li><time>12:00–13:30</time><div><strong>桂林菜午餐</strong><span>荔浦芋头扣肉、酸笋炒牛肉、田螺酿或本地炒菜。</span></div></li>
+        <li><time>13:30–17:00</time><div><strong>晴天桂海晴岚 / 雨天靖江王府</strong><span>桂海晴岚有湖泊、草地和群峰；独秀峰王城偏历史人文，雨天注意湿滑，视情况不登峰。</span></div></li>
+        <li><time>18:00–20:00</time><div><strong>螺蛳鸭脚煲、夜宵</strong><span>肥螺先生或市中心广西菜，之后回酒店休息。</span></div></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="gl-day" id="boat">
+    <p class="gl-eyebrow">LI RIVER CRUISE</p><h2>桂林到阳朔：漓江游船怎么坐、怎么买票？</h2>
+    <p>这里说的是<strong>漓江星级观光游船</strong>（内河游船，不是海上邮轮，也不是遇龙河竹筏或私人游艇）。乘船从桂林的磨盘山/竹江码头出发，顺漓江到阳朔，交通本身就是游览，全程约 60 公里、约四小时。游览结束在阳朔下船，需另外安排回桂林的交通。</p>
+    <div class="gl-grid">
+      <div class="gl-card"><small>三星级 · 官方公布价格参考</small><strong>¥215 / 人</strong><p><b>磨盘山客运港 → 阳朔</b></p><p>基本观光体验，通常常态开航 09:00 / 09:30 / 10:00 / 12:05。三星官方提示中餐可另选 ¥30/份。</p></div>
+      <div class="gl-card"><small>四星级 · 官方公布价格参考</small><strong>¥360 / 人</strong><p><b>竹江客运港 → 阳朔</b></p><p>更偏舒适的观光体验；通常常态开航 08:50 / 09:20 / 09:50 / 10:20。用餐、座舱和甲板规则以购票页面相应航班为准。</p></div>
+    </div>
+    <p class="gl-muted">价格来自漓江景区公开价格表，常态开航时间来自景区预约公示，并非 2027 年元旦实时余票或锁定航班。节假日、水位和天气可能导致调整。两种票均不含两端陆路接驳。</p>
+    <h3>官方购票方法 · 查询 1 月 1 日余票</h3>
+    <ol>
+      <li>打开微信，搜索并关注景区官方服务号 <strong>漓江售票处</strong>，也可以在官网在线预订页面扫码。</li>
+      <li>进入水上游览购票，选 <strong>漓江精华段／磨盘山（竹江）—阳朔</strong>，选择 2027 年 1 月 1 日。</li>
+      <li>挑选三星或四星、出发码头、合适的上午航班。普通情况下官方公示提前 7 天预约；假日可能调整。</li>
+      <li>填写乘船人的实名信息，确认日期、船次、价格、退改规则与到港检票要求后付款。出行携带购票使用的有效身份证件。</li>
+      <li>提前约好酒店到正确码头的车，并在阳朔预约回桂林的车。不要把桂林市区的两江四湖游船、兴坪短线往返游当成桂林到阳朔的全程船票。</li>
+    </ol>
+    <p><a class="gl-action" href="https://www.lijiangriver.com.cn/page/article/lyfw.zxyd" target="_blank" rel="noopener">官方在线预订／微信扫码</a><a class="gl-action" href="https://wx.liriver.com.cn/web/tourist" target="_blank" rel="noopener">票务与码头运营状态</a></p>
+    <p class="gl-muted">官方参考：<a href="https://www.lijiangriver.com.cn/page/article/zxlj.tzgg/163" target="_blank" rel="noopener">游船价格表</a> · <a href="https://www.lijiangriver.org.cn/page/article/zxlj.tzgg/171" target="_blank" rel="noopener">预约时间与常态航班</a> · <a href="https://www.lijiangriver.com.cn/page/article/lyfw.jtcx" target="_blank" rel="noopener">码头公交及接驳交通</a>。</p>
+    <div class="gl-note"><p><strong>怎么选：</strong>希望舒服地看山水，优先四星；更注重性价比就选三星。现在出行时间临近，先看官方余票，买不到不必强行坐船，可以选择全天包车或桂林市区方案。</p></div>
+  </section>
+
+  <section class="gl-day" id="transport">
+    <p class="gl-eyebrow">GETTING AROUND</p><h2>桂林 ⇄ 阳朔交通方式</h2>
+    <div class="gl-table-scroll"><table>
+      <thead><tr><th scope="col">方式</th><th scope="col">参考预算</th><th scope="col">适合情况</th></tr></thead>
+      <tbody>
+        <tr><td>漓江游船 + 汽车回程</td><td>游船 ¥215 / ¥360 每人，陆路另算</td><td>第一次来，兼顾交通与山水。上午坐船、下午玩阳朔、晚上约车回桂林。</td></tr>
+        <tr><td>网约车 / 包车</td><td>单程 ¥150–250/车；全天 ¥500–800/车（预算估算）</td><td>最适合多个分散景点或两三人同行。节假日报价另核对。</td></tr>
+        <tr><td>高铁 + 接驳</td><td>铁路票 ¥20–40/人（预算估算）</td><td>阳朔站靠近兴坪，不等于阳朔县城西街；去遇龙河仍要接驳。适合只去兴坪。</td></tr>
+        <tr><td>旅游大巴 / 客运班车</td><td>¥30–50/人（预算估算）</td><td>适合节省交通费用。通过客运站或酒店查询实际班次和发车点。</td></tr>
+      </tbody>
+    </table></div>
+    <p>去码头的公共交通可查询漓江官网的 <a href="https://www.lijiangriver.com.cn/page/article/lyfw.jtcx" target="_blank" rel="noopener">交通出行</a>：有市区至竹江、磨盘山客运港的定制客运。注意阳朔码头的部分返程专线只回两个客运港，并非直接送到桂林酒店；若晚上回，建议提前预约汽车。</p>
+    <p class="gl-muted">交通费用为参考预算，未查得精确导航路况及元旦实时汽车报价。景点相对分散，市区用打车加步行即可，阳朔建议网约车、包车或短程骑行。</p>
+  </section>
+
+  <section class="gl-day" id="day3">
+    <p class="gl-eyebrow">DAY 03 · 01.02 · SAT</p><h2>溶洞、美食 &amp; 返程</h2>
+    <p class="gl-route">酒店 → 芦笛岩 / 叠彩山 / 桂海晴岚（选一）→ 午餐 → 取行李 → 桂林北站</p>
+    <ul class="gl-timeline">
+      <li><time>08:30–09:30</time><div><strong>早餐、退房寄存行李</strong><span>早餐吃酒店自助或桂林米粉/油茶。</span></div></li>
+      <li><time>09:30–11:30</time><div><strong>选一个景点</strong><span>芦笛岩（地下溶洞）优先；若已去，选叠彩山登高、穿山公园散步。天气很好且还没去桂海晴岚，也可改去桂海晴岚，但严格控制回程时间。</span></div></li>
+      <li><time>12:00–13:00</time><div><strong>午餐：柳州螺蛳粉</strong><span>岚方螺蛳粉或市中心粉店；加炸蛋、腐竹、鸭脚，按口味点辣。来不及则先回酒店附近用餐。</span></div></li>
+      <li><time>13:00–13:30</time><div><strong>酒店取行李、打车</strong><span>不要临时增加景点。13:30 左右出发，结合导航与路况提前。</span></div></li>
+      <li><time>14:30 前</time><div><strong>抵达桂林北站</strong><span>给进站与安检留足时间。</span></div></li>
+      <li><time>15:30</time><div><strong>桂林北 → 广州南</strong><span>乘 T2951 返回广州。</span></div></li>
+      <li><time>17:37</time><div><strong>抵达广州南站</strong><span>如需换乘，按实际到站时间预留出站和步行时间。</span></div></li>
+    </ul>
+    <figure class="gl-view">
+      <img loading="lazy" width="1080" height="720" src="/i/guilin/cave.webp" alt="芦笛岩洞内灯光下的石柱和石幔">
+      <figcaption>摄影 <a href="https://commons.wikimedia.org/wiki/File:ReedFluteCave.jpg">Bernt Rostad</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 缩放转码</figcaption>
+    </figure>
+    <h3>芦笛岩 · 沿着洞顶看石头生长</h3>
+    <p>洞口曾长着能做笛子的芦荻草，岩洞由此得名。沿着约 500 米的游线，试着分辨从洞顶垂下的钟乳石、从地面长出的石笋，以及两者相接形成的石柱。到水晶宫时，别漏看水里的倒影。</p>
+    <p class="gl-tip">从市中心打车到芦笛岩景区入口，游览预留 60–90 分钟。返程日最晚 11:30 离开，回酒店附近吃午饭。</p>
+    <p class="gl-links"><a href="https://uri.amap.com/search?keyword=芦笛岩景区&amp;city=桂林&amp;callnative=1" target="_blank" rel="noopener">芦笛岩景区 ↗</a> <a href="https://www.newguilin.com/scenery_view.asp?id=3">景点资料 ↗</a></p>
+  </section>
+
+  <section class="gl-day" id="food">
+    <p class="gl-eyebrow">FOOD MAP</p><h2>广西美食与餐厅备选</h2>
+    <div class="gl-grid">
+      <div class="gl-card"><small>¥6–15 / 碗 · 桂林特色</small><strong>桂林卤菜米粉</strong><p>锅烧、卤牛肉、酸豆角、黄豆。先干拌吃，再喝汤。<a href="https://you.ctrip.com/food/guilin28/126481-dianping-p6.html" target="_blank" rel="noopener">崇善米粉</a>（依仁路一带）或神卤米粉（正阳步行街）。</p></div>
+      <div class="gl-card"><small>¥60–120 / 人 · 阳朔特色</small><strong>啤酒鱼</strong><p>番茄、啤酒、辣椒烧鱼；可询问毛骨鱼、剑骨鱼或草鱼。<a href="https://gs.ctrip.com/html5/you/foods/Guilin28/126103.html" target="_blank" rel="noopener">阿甘酒家中山中路店</a>（中山中路5号宜尚酒店2楼）或阳朔大师傅、谢大姐。确认鱼价。</p></div>
+      <div class="gl-card"><small>¥12–30 / 碗 · 柳州特色</small><strong>螺蛳粉</strong><p>酸笋、木耳、腐竹、炸蛋、鸭脚。<a href="https://gs.ctrip.com/html5/you/foods/fooddetail/28/5577959.html" target="_blank" rel="noopener">岚方螺蛳粉漓江路店</a>（三里店附近）；市中心也可找附近分店。</p></div>
+      <div class="gl-card"><small>¥50–100 / 锅 · 适合分享</small><strong>螺蛳鸭脚煲</strong><p>鸭脚、田螺、芋头、酸笋、豆腐泡。<a href="https://hk.trip.com/restaurant/china/guilin/detail/restaurant-130681148/" target="_blank" rel="noopener">肥螺先生</a>（秀峰区正阳路社公巷附近）。</p></div>
+      <div class="gl-card"><small>¥30–70 / 份 · 桂林菜</small><strong>荔浦芋头扣肉、田螺酿</strong><p>软糯芋头、五花肉；田螺酿是螺肉和肉馅酿在螺壳里。可搭配酸笋炒牛肉、腊味芋头丝。</p></div>
+      <div class="gl-card"><small>¥5–30 / 份 · 早餐夜宵</small><strong>恭城油茶、酸嘢、粑粑</strong><p>油茶配米花、花生；街头可找桂花糕、马蹄糕、红糖糍粑、酸水果等。</p></div>
+    </div>
+    <p class="gl-muted">菜品预算是计划估算，餐厅为候选，并未预订；营业、具体分店、菜单及现场价格请当天确认。螺蛳粉源自柳州，在桂林也可找到。</p>
+    <p class="gl-muted">推荐餐厅参考：<a href="https://you.ctrip.com/yougourmet/restdetail/guilin28/26311113.html" target="_blank" rel="noopener">大师傅啤酒鱼</a> · <a href="https://epaper.guilinlife.com/glwbh5/glwb/20241219/Page03BC.htm" target="_blank" rel="noopener">桂林晚报：当地螺蛳鸭脚煲探访</a>。</p>
+  </section>
+
+  <section class="gl-day" id="budget">
+    <p class="gl-eyebrow">BUDGET &amp; CHECKLIST</p><h2>预算 &amp; 出发准备</h2>
+    <div class="gl-table-scroll"><table>
+      <thead><tr><th scope="col">项目</th><th scope="col">参考预算（人民币）</th></tr></thead>
+      <tbody>
+        <tr><td>三天餐饮及小吃</td><td>¥200–350 / 人</td></tr>
+        <tr><td>桂林市内网约车</td><td>¥50–150 / 人（按同行分摊）</td></tr>
+        <tr><td>桂林收费景点</td><td>¥80–250 / 人（按实际选景点）</td></tr>
+        <tr><td>漓江精华段游船（如选）</td><td>¥215 或 ¥360 / 人，接驳另计</td></tr>
+        <tr><td>阳朔全天包车（替代游船方案）</td><td>¥500–800 / 车，竹筏票另计</td></tr>
+        <tr><td>往返铁路及酒店</td><td>按已订订单金额填写</td></tr>
+      </tbody>
+    </table></div>
+    <p class="gl-muted">游船与全天包车通常二选一，不要重复计入。除官方游船公布价格外均为参考预算，并非实时预订报价。</p>
+    <ul class="gl-check">
+      <li><label><input type="checkbox" data-gl-check="train"><span>确认两程车次、到达时间及桂林北站</span></label></li>
+      <li><label><input type="checkbox" data-gl-check="hotel"><span>确认美豪丽致酒店分店、地址、寄存行李及入住退房时间</span></label></li>
+      <li><label><input type="checkbox" data-gl-check="weather"><span>查看桂林及阳朔 1 月 1 日天气、能见度和景区运营</span></label></li>
+      <li><label><input type="checkbox" data-gl-check="cruise"><span>如去阳朔：查询官方游船余票，确认码头和实名购票</span></label></li>
+      <li><label><input type="checkbox" data-gl-check="return"><span>如去阳朔：提前约好晚上的返程车辆或全天包车</span></label></li>
+      <li><label><input type="checkbox" data-gl-check="sights"><span>确认象鼻山、芦笛岩、遇龙河竹筏等预约及开放要求</span></label></li>
+      <li><label><input type="checkbox" data-gl-check="bag"><span>身份证、防风外套、雨伞、充电宝、舒适防滑鞋</span></label></li>
+    </ul>
+    <p class="gl-muted">勾选状态仅保存在当前浏览器；攻略更新于 2026-12-30。</p>
+  </section>
+  <p class="gl-muted"><a href="#maps">返回地点地图 ↑</a> · 首页封面为 AI 插画，正文实景照片来自 Wikimedia Commons，各图许可见图注。</p>
+</article>
+<script>
+(function(){
+  var checks = document.querySelectorAll('.gl [data-gl-check]');
+  checks.forEach(function(check){
+    var key = 'guilin-guide-2026-' + check.getAttribute('data-gl-check');
+    try { check.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+    check.addEventListener('change',function(){
+      try { localStorage.setItem(key, check.checked ? '1' : '0'); } catch (e) {}
+    });
+  });
+})();
+</script>
